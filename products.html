@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Products – FOTOLAB</title>
+  <link rel="shortcut icon" href="assets/images/fav-icon.png" type="image/x-icon" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  
+  <nav class="navbar navbar-expand-lg" id="mainNavbar">
+    <div class="container">
+      <a class="navbar-brand" href="index.html">
+        <i class="bi bi-aperture me-1" style="font-size:1.5rem;vertical-align:middle"></i>
+        FOTO<span>LAB</span>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navMenu">
+        <ul class="navbar-nav ms-auto align-items-lg-center gap-1">
+          <li class="nav-item"><a class="nav-link" href="index.html"><i class="bi bi-house me-1"></i>Home</a></li>
+          <li class="nav-item dropdown">
+            <a class="nav-link active dropdown-toggle" href="products.html" data-bs-toggle="dropdown" role="button">
+              <i class="bi bi-grid me-1"></i>Products
+            </a>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-item" href="products.html?cat=cameras"><i class="bi bi-camera-fill me-2 text-accent"></i>Cameras</a></li>
+              <li><a class="dropdown-item" href="products.html?cat=lenses"><i class="bi bi-circle-half me-2 text-accent"></i>Camera Lenses</a></li>
+              <li><a class="dropdown-item" href="products.html?cat=audio"><i class="bi bi-mic-fill me-2 text-accent"></i>Pro Audio</a></li>
+              <li><a class="dropdown-item" href="products.html?cat=memory"><i class="bi bi-sd-card-fill me-2 text-accent"></i>Memory Cards & Media</a></li>
+              <li><a class="dropdown-item" href="products.html?cat=tripods"><i class="bi bi-distribute-vertical me-2 text-accent"></i>Tripods & Supports</a></li>
+              <li><a class="dropdown-item" href="products.html?cat=lighting"><i class="bi bi-lightbulb-fill me-2 text-accent"></i>Lighting & Studio</a></li>
+              <li><a class="dropdown-item" href="products.html?cat=bags"><i class="bi bi-bag-fill me-2 text-accent"></i>Camera Bags & Cases</a></li>
+              <li><a class="dropdown-item" href="products.html?cat=misc"><i class="bi bi-puzzle-fill me-2 text-accent"></i>Misc Accessories</a></li>
+            </ul>
+          </li>
+          <li class="nav-item"><a class="nav-link" href="about.html"><i class="bi bi-info-circle me-1"></i>About</a></li>
+          <li class="nav-item"><a class="nav-link" href="contact.html"><i class="bi bi-telephone me-1"></i>Contact Us</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  
+  <div style="background:var(--mid);padding:40px 0 30px;border-bottom:1px solid var(--bdr);">
+    <div class="container">
+      <h1 class="section-title mb-1">Our <span>Products</span></h1>
+      <div class="accent-line"></div>
+      <p class="section-subtitle mb-0">Filter by category or brand · Check boxes to compare up to 4 products</p>
+    </div>
+  </div>
+
+  
+  <section id="products">
+    <div class="container">
+
+      
+      <div class="d-flex flex-wrap gap-2 mb-3" id="catTabs">
+        <button class="cat-tab-btn active" data-cat="all" onclick="filterCategory('all', this)"><i class="bi bi-grid-fill me-1"></i>All</button>
+        <button class="cat-tab-btn" data-cat="cameras" onclick="filterCategory('cameras', this)"><i class="bi bi-camera-fill me-1"></i>Cameras</button>
+        <button class="cat-tab-btn" data-cat="lenses" onclick="filterCategory('lenses', this)"><i class="bi bi-circle-half me-1"></i>Lenses</button>
+        <button class="cat-tab-btn" data-cat="audio" onclick="filterCategory('audio', this)"><i class="bi bi-mic-fill me-1"></i>Pro Audio</button>
+        <button class="cat-tab-btn" data-cat="memory" onclick="filterCategory('memory', this)"><i class="bi bi-sd-card-fill me-1"></i>Memory</button>
+        <button class="cat-tab-btn" data-cat="tripods" onclick="filterCategory('tripods', this)"><i class="bi bi-distribute-vertical me-1"></i>Tripods</button>
+        <button class="cat-tab-btn" data-cat="lighting" onclick="filterCategory('lighting', this)"><i class="bi bi-lightbulb-fill me-1"></i>Lighting</button>
+        <button class="cat-tab-btn" data-cat="bags" onclick="filterCategory('bags', this)"><i class="bi bi-bag-fill me-1"></i>Bags</button>
+        <button class="cat-tab-btn" data-cat="misc" onclick="filterCategory('misc', this)"><i class="bi bi-puzzle-fill me-1"></i>Misc</button>
+      </div>
+
+    
+      <div class="brand-filters" id="brandFilters">
+        <button class="brand-btn active" onclick="filterBrand('all', this)">All Brands</button>
+        <button class="brand-btn" onclick="filterBrand('canon', this)">Canon</button>
+        <button class="brand-btn" onclick="filterBrand('nikon', this)">Nikon</button>
+        <button class="brand-btn" onclick="filterBrand('sony', this)">Sony</button>
+        <button class="brand-btn" onclick="filterBrand('yashica', this)">Yashica</button>
+        <button class="brand-btn" onclick="filterBrand('fujifilm', this)">Fujifilm</button>
+        <button class="brand-btn" onclick="filterBrand('sandisk', this)">SanDisk</button>
+        <button class="brand-btn" onclick="filterBrand('manfrotto', this)">Manfrotto</button>
+        <button class="brand-btn" onclick="filterBrand('rode', this)">Rode</button>
+      </div>
+
+      
+      <div class="row g-4" id="productGrid"></div>
+
+      <div id="noResults" class="text-center py-5" style="display:none !important">
+        <i class="bi bi-camera-video-off" style="font-size:3rem;color:var(--muted)"></i>
+        <p class="mt-3" style="color:var(--muted)">No products found for this filter combination.</p>
+      </div>
+    </div>
+  </section>
+
+ 
+  <footer>
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-lg-4 col-md-6">
+          <div class="footer-brand"><i class="bi bi-aperture me-1"></i>FOTO<span>LAB</span></div>
+          <p class="footer-tagline">Your trusted photography partner since 1991.</p>
+          <p style="color:var(--muted);font-size:0.83rem;margin-top:14px;">Premium cameras, lenses & accessories — with expert advice every step of the way.</p>
+          <div class="d-flex gap-2 mt-3">
+            <a href="" class="social-icon" title="Facebook"><i class="bi bi-facebook"></i></a>
+            <a href="" class="social-icon" title="Instagram"><i class="bi bi-instagram"></i></a>
+            <a href="" class="social-icon" title="YouTube"><i class="bi bi-youtube"></i></a>
+            <a href="" class="social-icon" title="WhatsApp"><i class="bi bi-whatsapp"></i></a>
+          </div>
+        </div>
+        <div class="col-lg-2 col-md-6">
+          <h6 class="footer-heading">Products</h6>
+          <ul class="footer-links">
+            <li><a href="products.html?cat=cameras"><i class="bi bi-camera-fill"></i>Cameras</a></li>
+            <li><a href="products.html?cat=lenses"><i class="bi bi-circle-half"></i>Lenses</a></li>
+            <li><a href="products.html?cat=audio"><i class="bi bi-mic-fill"></i>Pro Audio</a></li>
+            <li><a href="products.html?cat=memory"><i class="bi bi-sd-card-fill"></i>Memory Cards</a></li>
+            <li><a href="products.html?cat=tripods"><i class="bi bi-distribute-vertical"></i>Tripods</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-2 col-md-6">
+          <h6 class="footer-heading">More</h6>
+          <ul class="footer-links">
+            <li><a href="products.html?cat=lighting"><i class="bi bi-lightbulb-fill"></i>Lighting</a></li>
+            <li><a href="products.html?cat=bags"><i class="bi bi-bag-fill"></i>Camera Bags</a></li>
+            <li><a href="products.html?cat=misc"><i class="bi bi-puzzle-fill"></i>Accessories</a></li>
+            <li><a href="about.html"><i class="bi bi-info-circle"></i>About Us</a></li>
+            <li><a href="contact.html"><i class="bi bi-telephone"></i>Contact</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-4 col-md-6">
+          <h6 class="footer-heading">Brands We Carry</h6>
+          <div class="d-flex flex-wrap gap-2">
+            <span style="background:var(--dark);border:1px solid var(--bdr);color:var(--muted);font-size:0.75rem;padding:4px 10px;border-radius:2px;letter-spacing:1px;">CANON</span>
+            <span style="background:var(--dark);border:1px solid var(--bdr);color:var(--muted);font-size:0.75rem;padding:4px 10px;border-radius:2px;letter-spacing:1px;">NIKON</span>
+            <span style="background:var(--dark);border:1px solid var(--bdr);color:var(--muted);font-size:0.75rem;padding:4px 10px;border-radius:2px;letter-spacing:1px;">SONY</span>
+            <span style="background:var(--dark);border:1px solid var(--bdr);color:var(--muted);font-size:0.75rem;padding:4px 10px;border-radius:2px;letter-spacing:1px;">YASHICA</span>
+            <span style="background:var(--dark);border:1px solid var(--bdr);color:var(--muted);font-size:0.75rem;padding:4px 10px;border-radius:2px;letter-spacing:1px;">FUJIFILM</span>
+            <span style="background:var(--dark);border:1px solid var(--bdr);color:var(--muted);font-size:0.75rem;padding:4px 10px;border-radius:2px;letter-spacing:1px;">SANDISK</span>
+            <span style="background:var(--dark);border:1px solid var(--bdr);color:var(--muted);font-size:0.75rem;padding:4px 10px;border-radius:2px;letter-spacing:1px;">MANFROTTO</span>
+            <span style="background:var(--dark);border:1px solid var(--bdr);color:var(--muted);font-size:0.75rem;padding:4px 10px;border-radius:2px;letter-spacing:1px;">RODE</span>
+            <span style="background:var(--dark);border:1px solid var(--bdr);color:var(--muted);font-size:0.75rem;padding:4px 10px;border-radius:2px;letter-spacing:1px;">GODOX</span>
+            <span style="background:var(--dark);border:1px solid var(--bdr);color:var(--muted);font-size:0.75rem;padding:4px 10px;border-radius:2px;letter-spacing:1px;">LOWEPRO</span>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom d-flex justify-content-between flex-wrap gap-2">
+        <span><i class="bi bi-c-circle me-1"></i>2025 FOTOLAB. All rights reserved.</span>
+        <span><i class="bi bi-calendar3 me-1"></i>Established 2000 · Karachi, Pakistan</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ═══ COMPARE BAR ═══ -->
+  <div id="compareBar">
+    <div class="compare-items-list" id="compareItemsList"></div>
+    <div class="d-flex gap-2 flex-shrink-0">
+      <button class="btn-accent" onclick="openCompareModal()"><i class="bi bi-bar-chart-steps me-1"></i>Compare</button>
+      <button class="btn-sm-ghost" onclick="clearAllCompare()"><i class="bi bi-x-circle me-1"></i>Clear All</button>
+    </div>
+  </div>
+
+  <button id="backToTop" onclick="scrollToTop()"><i class="bi bi-chevron-up"></i></button>
+
+  <!-- ═══ PRODUCT MODAL ═══ -->
+  <div class="modal fade" id="productModal" tabindex="-1">
+    <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="modalTitle">Product Name</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body" id="modalBody"></div>
+        <div class="modal-footer" style="border-top:1px solid var(--bdr)">
+          <button type="button" class="btn-sm-ghost" data-bs-dismiss="modal"><i class="bi bi-x me-1"></i>Close</button>
+          <a id="modalDownloadBtn" class="btn-sm-accent" href="#" download style="flex:0 0 auto">
+            <i class="bi bi-file-earmark-pdf me-1"></i>Download Spec Sheet (PDF)
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ COMPARE MODAL ═══ -->
+  <div class="modal fade" id="compareModal" tabindex="-1">
+    <div class="modal-dialog modal-xl modal-dialog-centered modal-dialog-scrollable">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title"><i class="bi bi-bar-chart-steps me-2"></i>Product Comparison</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body" style="overflow-x:auto">
+          <table id="compareTable"></table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="assets/js/script.js"></script>
+</body>
+</html>
